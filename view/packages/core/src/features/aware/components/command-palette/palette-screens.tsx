@@ -14,6 +14,7 @@ import { selectDeviceGroups } from "../../../mission/use-sources";
 import type { Command } from "./command-registry";
 import { CATEGORIES } from "./palette-helpers";
 import { AddSourceServiceView } from "./views/add-source-service-view";
+import { AddYouTubeCameraView } from "./views/add-youtube-camera-view";
 import { AssetReadinessView } from "./views/asset-readiness-view";
 import { AssetView } from "./views/asset-view";
 import { CameraView } from "./views/camera-view";
@@ -191,6 +192,11 @@ const SCREENS: { [K in Kind]: Screen<ModeOf[K]> } = {
     trail: () => ({ label: "Export mission pack" }),
     keys: "none",
     render: (_, { onClose }) => <MissionExportView onClose={onClose} />,
+  },
+  "add-youtube-camera": {
+    trail: () => ({ label: "Add YouTube camera" }),
+    keys: "none",
+    render: (_, { onClose }) => <AddYouTubeCameraView onClose={onClose} />,
   },
   sources: {
     trail: () => ({ label: "Sources" }),

@@ -1,3 +1,4 @@
+import { DEFAULT_POSITION } from "@hydris/map-engine/constants";
 import type { RefObject } from "react";
 import { create } from "zustand";
 
@@ -22,14 +23,12 @@ type MapEngineState = {
   pointerType: string | null;
 };
 
-const DEFAULT_VIEW: ViewState = { lat: 0, lng: 0, zoom: 2 };
-
 const registeredRefs: RefObject<MapViewRef | null>[] = [];
 
 export const useMapEngineStore = create<MapEngineState>()(() => ({
   primaryRef: null,
   flyToTarget: null,
-  currentView: DEFAULT_VIEW,
+  currentView: DEFAULT_POSITION,
   currentViewport: null,
   pointerType: null,
 }));

@@ -23,6 +23,11 @@ const EMBED_PROVIDERS: EmbedProvider[] = [
     pattern: /youtu\.be\/([^?&#]+)/,
     toEmbedUrl: (m) => `https://www.youtube.com/embed/${m[1]}`,
   },
+  // YouTube embeds keep their player options
+  {
+    pattern: /^https:\/\/www\.youtube\.com\/embed\/.+/,
+    toEmbedUrl: (m) => m[0],
+  },
   // Vimeo: vimeo.com/ID
   {
     pattern: /vimeo\.com\/(\d+)/,
@@ -34,6 +39,15 @@ const EMBED_PROVIDERS: EmbedProvider[] = [
     toEmbedUrl: (m) => `https://www.dailymotion.com/embed/video/${m[1]}`,
   },
 ];
+
+const YOUTUBE_VIDEO_ID =
+  /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:\S*&)?v=|live\/|shorts\/|embed\/))([\w-]{11})/;
+
+// Takes a video link or a pasted embed code. Browsers only autoplay muted video.
+export function toYouTubeCameraUrl(input: string): string | null {
+  const id = input.match(YOUTUBE_VIDEO_ID)?.[1];
+  return id ? `https://www.youtube.com/embed/${id}?autoplay=1&mute=1` : null;
+}
 
 function matchEmbedProvider(
   url: string,

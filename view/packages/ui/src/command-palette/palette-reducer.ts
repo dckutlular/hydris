@@ -17,6 +17,7 @@ export type PaletteMode =
   | { kind: "history-export" }
   | { kind: "diagnostic-export" }
   | { kind: "mission-export" }
+  | { kind: "add-youtube-camera" }
   | { kind: "sources" }
   | { kind: "source-services"; source: string }
   | { kind: "add-source-service"; source: string }
