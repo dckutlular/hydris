@@ -129,7 +129,7 @@ export function KeyboardProvider({ children }: KeyboardProviderProps) {
       .sort((a, b) => b.priority - a.priority);
 
     for (const shortcut of handlers) {
-      if (shortcut.handler() === true) return "handled";
+      if (shortcut.handler(press) === true) return "handled";
     }
 
     return "unhandled";
@@ -162,6 +162,7 @@ export function KeyboardProvider({ children }: KeyboardProviderProps) {
           altKey: false,
           metaKey: false,
           ctrlKey: false,
+          shiftKey: false,
           target: null,
         }) !== "unhandled",
     );

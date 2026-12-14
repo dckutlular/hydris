@@ -369,18 +369,22 @@ export function CommandPalette({
 
   useKeyboardShortcut(
     "Tab",
-    useCallback(() => {
-      if (top.kind === "root") {
-        const ids = CATEGORIES.map((c) => c.id);
-        const idx = ids.indexOf(state.activeCategory);
-        const next = (idx + 1) % ids.length;
-        dispatch({ type: "setCategory", category: ids[next]! });
-        inputRef.current?.focus();
+    useCallback(
+      (press) => {
+        if (top.kind === "root") {
+          const ids = CATEGORIES.map((c) => c.id);
+          const idx = ids.indexOf(state.activeCategory);
+          const step = press.shiftKey ? -1 : 1;
+          const next = (idx + step + ids.length) % ids.length;
+          dispatch({ type: "setCategory", category: ids[next]! });
+          inputRef.current?.focus();
 
-        return true;
-      }
-      return false;
-    }, [top.kind, state.activeCategory]),
+          return true;
+        }
+        return false;
+      },
+      [top.kind, state.activeCategory],
+    ),
     { priority: 200 },
   );
 

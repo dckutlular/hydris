@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export type ShortcutHandler = () => boolean | void;
+export type ShortcutHandler = (press: KeyPress) => boolean | void;
 
 export type ShortcutRegistration = {
   id: string;
@@ -16,6 +16,7 @@ export type KeyPress = {
   altKey: boolean;
   metaKey: boolean;
   ctrlKey: boolean;
+  shiftKey: boolean;
   target: EventTarget | null;
 };
 
