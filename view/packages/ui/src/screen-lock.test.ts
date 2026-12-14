@@ -4,7 +4,14 @@ import { describe, expect, it } from "vitest";
 import { isBlockedWhileLocked } from "./screen-lock";
 
 function press(key: string, target: EventTarget | null, mods: { metaKey?: boolean } = {}) {
-  return { key, target, altKey: false, ctrlKey: false, metaKey: mods.metaKey ?? false };
+  return {
+    key,
+    target,
+    altKey: false,
+    ctrlKey: false,
+    shiftKey: false,
+    metaKey: mods.metaKey ?? false,
+  };
 }
 
 function roleButton(label: string) {

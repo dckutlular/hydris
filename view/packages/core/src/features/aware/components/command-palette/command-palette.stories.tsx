@@ -978,6 +978,16 @@ export const TabCyclesCategory: Story = {
       await shows(canvas, "Add sources");
       await expectSelectedTab(canvas, "Mission");
     });
+
+    await step("Shift+Tab before the first category goes to the last", async () => {
+      await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+      await expectSelectedTab(canvas, "Tracks");
+    });
+
+    await step("Shift+Tab moves to the previous category", async () => {
+      await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+      await expectSelectedTab(canvas, "Cameras");
+    });
   },
 };
 
