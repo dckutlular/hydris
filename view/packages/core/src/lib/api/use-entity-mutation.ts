@@ -6,6 +6,7 @@ import { EntityComponent } from "@projectqai/proto/components";
 import { MetricComponentSchema } from "@projectqai/proto/metrics";
 import type { Entity } from "@projectqai/proto/world";
 import {
+  CameraComponentSchema,
   ChannelSchema,
   ConfigurationComponentSchema,
   ControllerSchema,
@@ -13,7 +14,9 @@ import {
   EntitySchema,
   GeoSpatialComponentSchema,
   LifetimeSchema,
+  MediaStreamProtocol,
   RoutingSchema,
+  SymbolComponentSchema,
 } from "@projectqai/proto/world";
 import { getRandomValues } from "expo-crypto";
 import { useState } from "react";
@@ -155,6 +158,37 @@ export async function pushPath(path: MapPath): Promise<string> {
   }
 
   return id;
+}
+
+export async function createYouTubeCamera(
+  label: string,
+  url: string,
+  position: { lat: number; lng: number },
+): Promise<Entity> {
+  assertShowingLive();
+
+  const { nodeId } = await worldClient.getLocalNode({});
+
+  const entity = create(EntitySchema, {
+    id: `hydris.camera.${nodeId}.${randomHex8()}`,
+    label,
+    controller: create(ControllerSchema, { id: CONTROLLER_ID }),
+    geo: create(GeoSpatialComponentSchema, { latitude: position.lat, longitude: position.lng }),
+    symbol: create(SymbolComponentSchema, { milStd2525C: "SFGPESU---" }),
+    camera: create(CameraComponentSchema, {
+      streams: [{ label, url, protocol: MediaStreamProtocol.MediaStreamProtocolIframe }],
+    }),
+    routing: create(RoutingSchema, { channels: [create(ChannelSchema, {})] }),
+    lifetime: create(LifetimeSchema, { from: timestampNow() }),
+  });
+
+  const response = await worldClient.push({ changes: [entity] });
+
+  if (!response.accepted) {
+    throw new Error(response.debug || "Server rejected camera");
+  }
+
+  return entity;
 }
 
 export async function updateLocation(

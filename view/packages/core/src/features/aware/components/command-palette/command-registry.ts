@@ -23,6 +23,7 @@ import {
   Settings,
   SunMoon,
   Upload,
+  Video,
   ZoomIn,
   ZoomOut,
 } from "lucide-react-native";
@@ -407,6 +408,15 @@ export function buildCommands(
       category: "world",
       action: () => {},
       mode: { kind: "mission-export" },
+    },
+    {
+      id: "world-add-youtube-camera",
+      label: "Add YouTube camera",
+      description: "Place a YouTube live stream on the map",
+      icon: Video,
+      category: "world",
+      action: () => {},
+      mode: { kind: "add-youtube-camera" },
     },
   ];
 

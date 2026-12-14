@@ -1,0 +1,13 @@
+{
+  "name": "@hydris/builtin-digitraffic",
+  "version": "0.0.1",
+  "main": "index.ts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@projectqai/proto": "file:../../proto/ts"
+  }
+}
